@@ -317,4 +317,4 @@ This project follows the [Google Java Style Guide](https://google.github.io/styl
 
 ---
 
-*NESA Malpractice Reporting and Investigation Management System — AUCA, Kigali, Rwanda, 2025*
+*NESA Malpractice Reporting and Investigation Management System — AUCA, Kigali, Rwanda, 2026*
