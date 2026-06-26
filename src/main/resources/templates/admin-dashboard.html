@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard — NESA</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      color: #333;
+    }
+
+    header {
+      background: #1a3c5e;
+      color: white;
+      padding: 16px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h1 { font-size: 20px; }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+    }
+
+    .user-info {
+      background: rgba(255,255,255,0.15);
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    .logout-btn {
+      background: #e74c3c;
+      color: white;
+      padding: 6px 14px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .logout-btn:hover { background: #c0392b; }
+
+    nav {
+      background: #2e6da4;
+      padding: 10px 40px;
+      display: flex;
+      gap: 24px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+
+    nav a:hover { background: rgba(255,255,255,0.2); }
+    nav a.active { background: rgba(255,255,255,0.25); }
+
+    .page-title {
+      background: white;
+      padding: 24px 40px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .page-title h2 { font-size: 22px; color: #1a3c5e; }
+    .page-title p { color: #666; font-size: 14px; margin-top: 4px; }
+
+    .container {
+      max-width: 1100px;
+      margin: 32px auto;
+      padding: 0 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 28px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: bold;
+      color: #1a3c5e;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e8f0fb;
+    }
+
+    /* ── Create User Form ── */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: inherit;
+      transition: border 0.2s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #2e6da4;
+      box-shadow: 0 0 0 3px rgba(46,109,164,0.1);
+    }
+
+    .create-btn {
+      width: 100%;
+      padding: 10px;
+      background: #1a3c5e;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background 0.2s;
+    }
+
+    .create-btn:hover { background: #2e6da4; }
+
+    /* ── Users Table ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 12px;
+      background: #f8fafc;
+      color: #555;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8fafc; }
+
+    .role-badge {
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .role-admin { background: #f8d7da; color: #721c24; }
+    .role-officer { background: #cce5ff; color: #004085; }
+    .role-inspector { background: #fff3cd; color: #856404; }
+    .role-teacher { background: #d4edda; color: #155724; }
+    .role-invigilator { background: #e2d9f3; color: #4a235a; }
+
+    .status-active {
+      color: #27ae60;
+      font-weight: bold;
+      font-size: 12px;
+    }
+
+    .status-inactive {
+      color: #e74c3c;
+      font-weight: bold;
+      font-size: 12px;
+    }
+
+    .toggle-btn {
+      padding: 5px 12px;
+      border: none;
+      border-radius: 4px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .btn-deactivate {
+      background: #fdecea;
+      color: #e74c3c;
+    }
+
+    .btn-activate {
+      background: #d4edda;
+      color: #27ae60;
+    }
+
+    .toggle-btn:hover { opacity: 0.8; }
+
+    /* ── Stats row ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .mini-stat {
+      background: white;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .mini-stat .num {
+      font-size: 28px;
+      font-weight: bold;
+      color: #1a3c5e;
+    }
+
+    .mini-stat .lbl {
+      font-size: 11px;
+      color: #999;
+      margin-top: 4px;
+    }
+
+    footer {
+      background: #1a3c5e;
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🇷🇼 NESA — Malpractice Reporting System</h1>
+    <div class="header-right">
+      <span class="user-info">
+        👤 <span th:text="${username}">User</span>
+      </span>
+      <form action="/logout" method="post" style="display:inline;">
+  <button type="submit" class="logout-btn"
+          style="border:none;cursor:pointer;">Logout</button>
+</form>
+    </div>
+  </header>
+
+  <nav>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/reports">View Reports</a>
+    <a href="/statistics">Statistics</a>
+    <a href="/admin" class="active">Manage Users</a>
+  </nav>
+
+  <div class="page-title">
+    <h2>👥 User Management</h2>
+    <p>Create new user accounts and manage existing ones.</p>
+  </div>
+
+  <div class="container">
+
+    <!-- ── User Count Stats ── -->
+    <div class="stats-row">
+      <div class="mini-stat">
+        <div class="num" th:text="${users.size()}">0</div>
+        <div class="lbl">Total Users</div>
+      </div>
+      <div class="mini-stat">
+        <div class="num" th:text="${#lists.size(#lists.toList(users.?[role == 'ROLE_INVIGILATOR']))}">0</div>
+        <div class="lbl">Invigilators</div>
+      </div>
+      <div class="mini-stat">
+        <div class="num" th:text="${#lists.size(#lists.toList(users.?[role == 'ROLE_HEAD_TEACHER']))}">0</div>
+        <div class="lbl">Head Teachers</div>
+      </div>
+      <div class="mini-stat">
+        <div class="num" th:text="${#lists.size(#lists.toList(users.?[role == 'ROLE_DISTRICT_INSPECTOR']))}">0</div>
+        <div class="lbl">Inspectors</div>
+      </div>
+      <div class="mini-stat">
+        <div class="num" th:text="${#lists.size(#lists.toList(users.?[role == 'ROLE_NESA_OFFICER']))}">0</div>
+        <div class="lbl">NESA Officers</div>
+      </div>
+    </div>
+
+    <!-- ── Main Grid ── -->
+    <div class="grid">
+
+      <!-- Left: Create New User Form -->
+      <div class="card">
+        <div class="card-title">➕ Create New User</div>
+
+        <form th:action="@{/admin/users/create}"
+              th:object="${newUser}"
+              method="post">
+
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" th:field="*{fullName}"
+                   placeholder="Enter full name" required/>
+          </div>
+
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" th:field="*{username}"
+                   placeholder="Enter username" required/>
+          </div>
+
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" th:field="*{password}"
+                   placeholder="Enter password" required/>
+          </div>
+
+          <div class="form-group">
+            <label>Role</label>
+            <select th:field="*{role}" required>
+              <option value="">-- Select Role --</option>
+              <option value="ROLE_INVIGILATOR">Invigilator</option>
+              <option value="ROLE_HEAD_TEACHER">Head Teacher</option>
+              <option value="ROLE_DISTRICT_INSPECTOR">
+                District Inspector
+              </option>
+              <option value="ROLE_NESA_OFFICER">NESA Officer</option>
+              <option value="ROLE_ADMIN">System Admin</option>
+            </select>
+          </div>
+
+          <button type="submit" class="create-btn">
+            Create User Account
+          </button>
+
+        </form>
+      </div>
+
+      <!-- Right: Users Table -->
+      <div class="card">
+        <div class="card-title">
+          📋 All User Accounts
+          (<span th:text="${users.size()}">0</span> total)
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Full Name</th>
+              <th>Username</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="user : ${users}">
+              <td th:text="${user.id}">1</td>
+              <td th:text="${user.fullName}">Name</td>
+              <td th:text="${user.username}">username</td>
+              <td>
+                <span class="role-badge"
+                  th:classappend="
+                    ${user.role == 'ROLE_ADMIN'} ? 'role-admin' :
+                    (${user.role == 'ROLE_NESA_OFFICER'} ? 'role-officer' :
+                    (${user.role == 'ROLE_DISTRICT_INSPECTOR'} ?
+                    'role-inspector' :
+                    (${user.role == 'ROLE_HEAD_TEACHER'} ? 'role-teacher' :
+                    'role-invigilator')))"
+                  th:text="${user.role
+                    .replace('ROLE_','')
+                    .replace('_',' ')}">
+                </span>
+              </td>
+              <td>
+                <span th:if="${user.active}"
+                      class="status-active">● Active</span>
+                <span th:unless="${user.active}"
+                      class="status-inactive">● Inactive</span>
+              </td>
+              <td>
+                <form th:action="@{/admin/users/{id}/toggle(id=${user.id})}"
+                      method="post">
+                  <button type="submit" class="toggle-btn"
+                    th:classappend="${user.active} ?
+                      'btn-deactivate' : 'btn-activate'"
+                    th:text="${user.active} ?
+                      'Deactivate' : 'Activate'">
+                  </button>
+                </form>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    NESA Malpractice Reporting System &copy; 2025 |
+    National Examination and School Inspection Authority, Kigali, Rwanda
+  </footer>
+
+</body>
+</html>

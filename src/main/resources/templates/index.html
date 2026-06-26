@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NESA Malpractice Reporting System</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      color: #333;
+    }
+
+    header {
+      background: #1a3c5e;
+      color: white;
+      padding: 16px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h1 { font-size: 20px; }
+    header span { font-size: 13px; opacity: 0.8; }
+
+    nav {
+      background: #2e6da4;
+      padding: 10px 40px;
+      display: flex;
+      gap: 24px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+
+    nav a:hover { background: rgba(255,255,255,0.2); }
+
+    .hero {
+      background: linear-gradient(135deg, #1a3c5e, #2e6da4);
+      color: white;
+      text-align: center;
+      padding: 60px 40px;
+    }
+
+    .hero h2 { font-size: 32px; margin-bottom: 12px; }
+    .hero p { font-size: 16px; opacity: 0.9; max-width: 600px; margin: 0 auto 32px; }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 15px;
+      margin: 6px;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover { opacity: 0.85; }
+    .btn-white { background: white; color: #1a3c5e; }
+    .btn-outline { background: transparent; color: white; border: 2px solid white; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      padding: 48px 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 28px 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      text-align: center;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    }
+
+    .card-icon { font-size: 40px; margin-bottom: 16px; }
+    .card h3 { font-size: 17px; margin-bottom: 8px; color: #1a3c5e; }
+    .card p { font-size: 13px; color: #666; line-height: 1.5; }
+
+    .card-red { border-top: 4px solid #e74c3c; }
+    .card-blue { border-top: 4px solid #2e6da4; }
+    .card-green { border-top: 4px solid #27ae60; }
+    .card-orange { border-top: 4px solid #e67e22; }
+
+    footer {
+      background: #1a3c5e;
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🇷🇼 NESA — Malpractice Reporting System</h1>
+    <span>National Examination and School Inspection Authority</span>
+  </header>
+
+  <nav>
+    <a href="/">Home</a>
+    <a href="/reports/new">Submit Report</a>
+    <a href="/reports">View Reports</a>
+    <a href="/statistics">Statistics</a>
+  </nav>
+
+  <div class="hero">
+    <h2>Examination Malpractice Reporting</h2>
+    <p>
+      A secure and transparent platform for reporting, tracking, and resolving
+      examination malpractice cases across Rwanda.
+    </p>
+    <a href="/reports/new" class="btn btn-white">Submit a Report</a>
+    <a href="/reports" class="btn btn-outline">View All Reports</a>
+  </div>
+
+  <div class="cards">
+    <a href="/reports/new" class="card card-red">
+      <div class="card-icon">📋</div>
+      <h3>Submit Report</h3>
+      <p>Report an examination malpractice incident as an invigilator, head teacher, or district inspector.</p>
+    </a>
+
+    <a href="/reports" class="card card-blue">
+      <div class="card-icon">📂</div>
+      <h3>View Reports</h3>
+      <p>View all submitted malpractice reports. Filter by status, district, or exam level.</p>
+    </a>
+
+    <a href="/reports?status=PENDING" class="card card-orange">
+      <div class="card-icon">⏳</div>
+      <h3>Pending Cases</h3>
+      <p>View all cases that are still waiting to be reviewed and investigated by NESA officers.</p>
+    </a>
+
+    <a href="/statistics" class="card card-green">
+      <div class="card-icon">📊</div>
+      <h3>Statistics</h3>
+      <p>View national malpractice statistics by status, district, and examination level.</p>
+    </a>
+  </div>
+
+  <footer>
+    <p>NESA Malpractice Reporting System &copy; 2025 |
+       National Examination and School Inspection Authority, Kigali, Rwanda</p>
+  </footer>
+
+</body>
+</html>

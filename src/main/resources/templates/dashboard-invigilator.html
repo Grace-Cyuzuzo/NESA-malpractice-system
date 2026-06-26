@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Invigilator Dashboard — NESA</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f0f4f8; color: #333; }
+    header { background: #1a3c5e; color: white; padding: 16px 40px; display: flex; align-items: center; justify-content: space-between; }
+    header h1 { font-size: 20px; }
+    .header-right { display: flex; align-items: center; gap: 16px; font-size: 13px; }
+    .user-info { background: rgba(255,255,255,0.15); padding: 6px 14px; border-radius: 20px; }
+    .role-badge { background: #8e44ad; color: white; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: bold; }
+    .logout-btn { background: #e74c3c; color: white; padding: 6px 14px; border-radius: 6px; font-size: 13px; font-weight: bold; border: none; cursor: pointer; }
+    nav { background: #2e6da4; padding: 10px 40px; display: flex; gap: 24px; }
+    nav a { color: white; text-decoration: none; font-size: 14px; padding: 6px 12px; border-radius: 4px; }
+    nav a:hover, nav a.active { background: rgba(255,255,255,0.2); }
+    .welcome-bar { background: white; padding: 24px 40px; border-bottom: 1px solid #e0e0e0; }
+    .welcome-bar h2 { font-size: 22px; color: #1a3c5e; }
+    .welcome-bar p { color: #666; font-size: 14px; margin-top: 4px; }
+    .container { max-width: 900px; margin: 32px auto; padding: 0 24px; }
+    .action-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 32px; }
+    .action-card { background: white; border-radius: 10px; padding: 32px 24px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.07); text-decoration: none; color: inherit; transition: transform 0.2s; border-top: 4px solid #8e44ad; }
+    .action-card:hover { transform: translateY(-4px); }
+    .action-card .icon { font-size: 48px; margin-bottom: 16px; }
+    .action-card h3 { font-size: 17px; color: #1a3c5e; margin-bottom: 8px; }
+    .action-card p { font-size: 13px; color: #777; line-height: 1.5; }
+    .action-card.blue { border-top-color: #2e6da4; }
+    .info-box { background: #e8f0fb; border-radius: 10px; padding: 24px; margin-bottom: 24px; border-left: 4px solid #2e6da4; }
+    .info-box h3 { color: #1a3c5e; font-size: 15px; margin-bottom: 8px; }
+    .info-box p { color: #555; font-size: 14px; line-height: 1.6; }
+    footer { background: #1a3c5e; color: rgba(255,255,255,0.7); text-align: center; padding: 20px; font-size: 13px; margin-top: 40px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🇷🇼 NESA — Malpractice Reporting System</h1>
+    <div class="header-right">
+      <span class="user-info">👤 <span th:text="${username}">User</span></span>
+      <span class="role-badge">INVIGILATOR</span>
+      <form action="/logout" method="post" style="display:inline;">
+        <button type="submit" class="logout-btn">Logout</button>
+      </form>
+    </div>
+  </header>
+
+  <nav>
+    <a href="/dashboard" class="active">Dashboard</a>
+    <a href="/reports/new">Submit Report</a>
+  </nav>
+
+  <div class="welcome-bar">
+    <h2>👋 Welcome, <span th:text="${username}">User</span></h2>
+    <p>Invigilator — Report examination malpractice incidents directly to NESA.</p>
+  </div>
+
+  <div class="container">
+
+    <div class="info-box">
+      <h3>📌 Your Role</h3>
+      <p>As an invigilator, you are responsible for monitoring examination sessions and reporting any malpractice incidents you observe. Use the button below to submit a report immediately. All reports are reviewed by NESA officers.</p>
+    </div>
+
+    <div class="action-cards">
+      <a href="/reports/new" class="action-card">
+        <div class="icon">📋</div>
+        <h3>Submit Report</h3>
+        <p>Report a new examination malpractice incident to NESA immediately.</p>
+      </a>
+      <a href="/reports" class="action-card blue">
+        <div class="icon">📂</div>
+        <h3>View Reports</h3>
+        <p>See all submitted malpractice reports and their current status.</p>
+      </a>
+    </div>
+
+  </div>
+
+  <footer>NESA Malpractice Reporting System &copy; 2025 | National Examination and School Inspection Authority, Kigali, Rwanda</footer>
+</body>
+</html>

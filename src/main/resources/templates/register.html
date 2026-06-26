@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Account — NESA Malpractice System</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #1a3c5e, #2e6da4);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .register-box {
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .logo .flag { font-size: 36px; }
+
+    .logo h1 {
+      font-size: 20px;
+      color: #1a3c5e;
+      margin-top: 8px;
+    }
+
+    .logo p {
+      font-size: 13px;
+      color: #888;
+      margin-top: 4px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+      transition: border 0.2s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #2e6da4;
+      box-shadow: 0 0 0 3px rgba(46,109,164,0.1);
+    }
+
+    .register-btn {
+      width: 100%;
+      padding: 12px;
+      background: #1a3c5e;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s;
+    }
+
+    .register-btn:hover { background: #2e6da4; }
+
+    .error-box {
+      background: #fdecea;
+      border: 1px solid #f5c6cb;
+      color: #721c24;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .success-box {
+      background: #d4edda;
+      border: 1px solid #c3e6cb;
+      color: #155724;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 13px;
+      color: #666;
+    }
+
+    .login-link a {
+      color: #2e6da4;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .required { color: #e74c3c; }
+
+    footer {
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      margin-top: 24px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="register-box">
+
+    <div class="logo">
+      <div class="flag">🇷🇼</div>
+      <h1>Create Account</h1>
+      <p>NESA Malpractice Reporting System</p>
+    </div>
+
+    <!-- Error message -->
+    <div class="error-box" th:if="${error}" th:text="${error}"></div>
+
+    <!-- Success message -->
+    <div class="success-box" th:if="${success}" th:text="${success}"></div>
+
+    <form th:action="@{/register}" method="post">
+
+      <div class="form-group">
+        <label>Full Name <span class="required">*</span></label>
+        <input type="text" name="fullName"
+               placeholder="Enter your full name" required/>
+      </div>
+
+      <div class="form-group">
+        <label>Username <span class="required">*</span></label>
+        <input type="text" name="username"
+               placeholder="Choose a username" required/>
+      </div>
+
+      <div class="form-group">
+        <label>Password <span class="required">*</span></label>
+        <input type="password" name="password"
+               placeholder="Choose a password" required/>
+      </div>
+
+      <div class="form-group">
+        <label>Confirm Password <span class="required">*</span></label>
+        <input type="password" name="confirmPassword"
+               placeholder="Repeat your password" required/>
+      </div>
+
+      <div class="form-group">
+        <label>Your Role <span class="required">*</span></label>
+        <select name="role" required>
+          <option value="">-- Select your role --</option>
+          <option value="ROLE_INVIGILATOR">Invigilator</option>
+          <option value="ROLE_HEAD_TEACHER">Head Teacher</option>
+          <option value="ROLE_DISTRICT_INSPECTOR">District Inspector</option>
+          <option value="ROLE_NESA_OFFICER">NESA Officer</option>
+        </select>
+      </div>
+
+      <button type="submit" class="register-btn">
+        Create Account
+      </button>
+
+    </form>
+
+    <div class="login-link">
+      Already have an account?
+      <a href="/login">Login here</a>
+    </div>
+
+  </div>
+
+  <footer>
+    NESA Malpractice Reporting System &copy; 2025 — Kigali, Rwanda
+  </footer>
+
+</body>
+</html>
